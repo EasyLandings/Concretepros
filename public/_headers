@@ -1,0 +1,14 @@
+# Security headers (RedMuse F-02 + F-03). Applied by Netlify to every response.
+# CSP uses 'unsafe-inline' for scripts/styles because the site ships inline
+# Clarity + gtag loader snippets; origins are still allow-listed, framing and
+# object embeds are blocked outright. A nonce-based CSP would need build
+# changes to move those snippets out of index.html.
+#
+# HSTS is left to Netlify's default (max-age=31536000); do not add
+# includeSubDomains/preload here until every subdomain is confirmed HTTPS.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' www.googletagmanager.com www.google-analytics.com www.clarity.ms analytics.ahrefs.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: www.google-analytics.com www.clarity.ms; connect-src 'self' www.google-analytics.com region1.google-analytics.com www.clarity.ms *.clarity.ms analytics.ahrefs.com fonts.googleapis.com fonts.gstatic.com; frame-ancestors 'none'; form-action 'self'; object-src 'none'; base-uri 'self'

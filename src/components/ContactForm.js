@@ -51,10 +51,19 @@ export default function ContactForm() {
       name="contact"
       method="POST"
       data-netlify="true"
+      data-netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
       noValidate
     >
       <input type="hidden" name="form-name" value="contact" />
+
+      {/* Netlify honeypot (F-01): bots fill this in, humans never see it.
+          Netlify rejects any submission where bot-field has a value. */}
+      <p hidden>
+        <label>
+          Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" />
+        </label>
+      </p>
 
       {status === 'success' && (
         <div className="form-alert form-alert-success" role="status" aria-live="polite">
@@ -83,22 +92,22 @@ export default function ContactForm() {
       <div className="form-two">
         <div className="form-row">
           <label htmlFor="name">Full name</label>
-          <input id="name" name="name" type="text" autoComplete="name" required />
+          <input id="name" name="name" type="text" autoComplete="name" required data-clarity-mask />
         </div>
         <div className="form-row">
           <label htmlFor="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" required />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" required data-clarity-mask />
         </div>
       </div>
 
       <div className="form-two">
         <div className="form-row">
           <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" required />
+          <input id="email" name="email" type="email" autoComplete="email" required data-clarity-mask />
         </div>
         <div className="form-row">
           <label htmlFor="location">Location / Address</label>
-          <input id="location" name="location" type="text" autoComplete="street-address" required />
+          <input id="location" name="location" type="text" autoComplete="street-address" required data-clarity-mask />
         </div>
       </div>
 
@@ -123,6 +132,7 @@ export default function ContactForm() {
           name="message"
           placeholder="Approximate size, location, and timeline help us quote faster."
           required
+          data-clarity-mask
         />
       </div>
 
