@@ -25,6 +25,14 @@ function App() {
 
   useEffect(() => {
     trackPageView(location.pathname);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = 'https://www.lehighvalleyconcretepros.com' + location.pathname;
+    }
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.content = 'https://www.lehighvalleyconcretepros.com' + location.pathname;
+    }
   }, [location]);
   return (
     <div className="site">
